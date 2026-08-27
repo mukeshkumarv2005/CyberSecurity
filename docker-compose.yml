@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      # Avoid mounting node_modules or virtualenvs
+      - /app/.venv
+    environment:
+      - DATABASE_URL=sqlite:///./data/zeroday.db
+      - MODEL_PATH=./models/isolation_forest.joblib
+      - SCALER_PATH=./models/scaler.joblib
+      - MODEL_METADATA_PATH=./models/metadata.json
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CORS_ORIGINS=http://localhost,http://localhost:5173,http://127.0.0.1:5173
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always

@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-darkest text-slate-100 font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.03) 0px, transparent 50%);
+  }
+
+  /* Custom dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-darkest;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-dark rounded-full hover:bg-slate-700 transition-colors;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-darker border border-cyber-dark/50 rounded-xl p-6 transition-all duration-300 hover:border-cyber-neon/30;
+  }
+  
+  .cyber-btn {
+    @apply px-4 py-2 bg-cyber-dark text-slate-200 border border-cyber-dark rounded-lg hover:border-cyber-neon hover:text-cyber-neon transition-all duration-200 font-medium;
+  }
+  
+  .cyber-btn-active {
+    @apply px-4 py-2 bg-cyber-neon/10 text-cyber-neon border border-cyber-neon rounded-lg font-medium;
+  }
+
+  .glow-green { @apply shadow-neon-green border-cyber-green/40; }
+  .glow-yellow { @apply shadow-neon-yellow border-cyber-yellow/40; }
+  .glow-orange { @apply shadow-neon-orange border-cyber-orange/40; }
+  .glow-red { @apply shadow-neon-red border-cyber-red/40; }
+}

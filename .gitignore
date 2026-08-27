@@ -1,0 +1,35 @@
+# Python virtual environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Databases
+backend/data/*.db
+backend/data/*.db-journal
+*.db
+test_zeroday.db
+
+# Machine Learning models (serialized files)
+backend/models/*.joblib
+backend/models/metadata.json
+
+# Node modules and Frontend build targets
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/node_modules/.tmp/
+
+# Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS files
+.DS_Store
+Thumbs.db
