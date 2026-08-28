@@ -7,7 +7,7 @@ import { Alerts } from "./pages/Alerts";
 import { Analytics } from "./pages/Analytics";
 import { ModelManagement } from "./pages/ModelManagement";
 import { Simulation } from "./pages/Simulation";
-import { Settings } from "./pages/Settings";
+
 import { useWebSocket } from "./hooks/useWebSocket";
 import api from "./services/api";
 import type { SecurityEvent, DashboardSummary, TrafficPoint, SeverityPoint } from "./types";
@@ -185,8 +185,7 @@ export const App: React.FC = () => {
         return <ModelManagement />;
       case "simulation":
         return <Simulation wsConnected={wsConnected} />;
-      case "settings":
-        return <Settings />;
+
       default:
         return <Dashboard summary={summary} traffic={traffic} severity={severity} recentEvents={recentEvents} onInvestigate={handleInvestigate} isLoading={isLoading} />;
     }

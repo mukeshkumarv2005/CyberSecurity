@@ -7,7 +7,7 @@ from app.core.config import get_settings
 from app.core.logging import Loggers
 from app.models.alert import Alert, AlertStatus
 from app.models.security_event import SecurityEvent, EventSeverity
-from app.models.system_config import SystemConfig
+
 
 logger = Loggers.alert
 settings = get_settings()
@@ -26,17 +26,9 @@ class AlertService:
     def check_and_create_alert(self, event: SecurityEvent, db: Session) -> Optional[Alert]:
         """Verify event severity against auto-alert configuration and log alert if needed."""
         try:
-            # Check if alert auto-creation is enabled in SystemConfig
+            # Check if alert auto-creation is enabled (static default configuration)
             auto_create = True
             min_severity = EventSeverity.HIGH
-
-            db_auto_create = db.query(SystemConfig).filter(SystemConfig.key == "alert_auto_create").first()
-            if db_auto_create and db_auto_create.value is not None:
-                auto_create = bool(db_auto_create.value)
-
-            db_min_severity = db.query(SystemConfig).filter(SystemConfig.key == "alert_min_severity").first()
-            if db_min_severity and db_min_severity.value is not None:
-                min_severity = str(db_min_severity.value)
 
             if not auto_create:
                 return None

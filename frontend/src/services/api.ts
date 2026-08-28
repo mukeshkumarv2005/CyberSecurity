@@ -8,7 +8,6 @@ import type {
   ModelStatusResponse,
   ModelListResponse,
   SimulationStatus,
-  SettingsResponse,
 } from "../types";
 
 // Base API URL pointing to the FastAPI backend port
@@ -118,15 +117,6 @@ export const api = {
     return res.data;
   },
 
-  // Settings
-  getSettings: async (): Promise<SettingsResponse> => {
-    const res = await apiClient.get("/settings");
-    return res.data;
-  },
 
-  updateSettings: async (settings: Partial<SettingsResponse>): Promise<SettingsResponse> => {
-    const res = await apiClient.patch("/settings", settings);
-    return res.data;
-  },
 };
 export default api;

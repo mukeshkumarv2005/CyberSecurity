@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.logging import Loggers
-from app.models.system_config import SystemConfig
+
 from app.models.security_event import EventSeverity, EventClassification
 
 logger = Loggers.risk
@@ -15,24 +15,8 @@ class RiskEngine:
     """Calculates risk score (0-100) and maps to severity (Low, Medium, High, Critical)."""
 
     def get_config(self, db: Session) -> Tuple[Dict[str, float], Dict[str, int]]:
-        """Fetch weights and thresholds from database, falling back to defaults."""
-        weights = settings.risk_weights
-        thresholds = settings.risk_thresholds
-
-        try:
-            # Load weights from db
-            db_weights = db.query(SystemConfig).filter(SystemConfig.key == "risk_weights").first()
-            if db_weights and isinstance(db_weights.value, dict):
-                weights = {k: float(v) for k, v in db_weights.value.items()}
-
-            # Load thresholds from db
-            db_thresholds = db.query(SystemConfig).filter(SystemConfig.key == "risk_thresholds").first()
-            if db_thresholds and isinstance(db_thresholds.value, dict):
-                thresholds = {k: int(v) for k, v in db_thresholds.value.items()}
-        except Exception as e:
-            logger.warning("Failed to fetch risk config from database, using defaults", error=str(e))
-
-        return weights, thresholds
+        """Fetch weights and thresholds from defaults."""
+        return settings.risk_weights, settings.risk_thresholds
 
     def calculate_risk(
         self, event_data: Dict[str, Any], ml_anomaly_score: float, db: Session

@@ -179,26 +179,3 @@ export interface SimulationStatus {
   interval_ms: number;
 }
 
-export interface RiskWeights {
-  ml_anomaly: number;
-  behavior: number;
-  traffic: number;
-  port_protocol: number;
-  frequency: number;
-}
-
-export interface RiskThresholds {
-  low: number;
-  medium: number;
-  high: number;
-}
-
-export interface SettingsResponse {
-  risk_weights: RiskWeights;
-  risk_thresholds: RiskThresholds;
-  anomaly_threshold: number;
-  simulation_enabled: boolean;
-  simulation_interval_ms: number;
-  alert_auto_create: boolean;
-  alert_min_severity: string;
-}

@@ -14,22 +14,6 @@ def test_get_health(client):
     assert "ml_model" in data
 
 
-def test_settings_workflow(client):
-    """Verify loading and updating settings parameters."""
-    # 1. Fetch default settings
-    response = client.get("/api/settings")
-    assert response.status_code == 200
-    data = response.json()
-    assert "risk_weights" in data
-    assert "risk_thresholds" in data
-    
-    # 2. Modify a setting (anomaly_threshold)
-    payload = {"anomaly_threshold": -0.15}
-    patch_response = client.patch("/api/settings", json=payload)
-    assert patch_response.status_code == 200
-    updated_data = patch_response.json()
-    assert updated_data["anomaly_threshold"] == -0.15
-
 
 def test_simulation_endpoints(client):
     """Verify simulation status controls."""

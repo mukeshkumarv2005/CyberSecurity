@@ -38,7 +38,6 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: "analytics", label: "Analytics", icon: TrendingUp },
     { id: "model", label: "ML Model", icon: Cpu },
     { id: "simulation", label: "Simulation", icon: Play },
-    { id: "settings", label: "Risk Settings", icon: Sliders },
   ];
 
   return (

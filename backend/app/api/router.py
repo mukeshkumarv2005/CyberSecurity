@@ -1,7 +1,7 @@
 """Central API router registry."""
 from fastapi import APIRouter
 
-from app.api.endpoints import health, dashboard, events, alerts, analytics, ml, simulation, settings
+from app.api.endpoints import health, dashboard, events, alerts, analytics, ml, simulation
 
 api_router = APIRouter()
 
@@ -12,4 +12,3 @@ api_router.include_router(alerts.router, prefix="/alerts", tags=["alerts"])
 api_router.include_router(analytics.router, prefix="/analytics", tags=["analytics"])
 api_router.include_router(ml.router, prefix="/ml", tags=["ml"])
 api_router.include_router(simulation.router, prefix="/simulation", tags=["simulation"])
-api_router.include_router(settings.router, prefix="/settings", tags=["settings"])
